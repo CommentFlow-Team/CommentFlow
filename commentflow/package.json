@@ -1,0 +1,190 @@
+{
+  "name": "commentflow",
+  "displayName": "CommentFlow",
+  "publisher": "commentflow-team",
+  "version": "0.1.0",
+  "description": "Write better comments, faster. Offline word and phrase predictions for programming comments.",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CommentFlow-Team/CommentFlow.git",
+    "directory": "commentflow"
+  },
+  "bugs": {
+    "url": "https://github.com/CommentFlow-Team/CommentFlow/issues"
+  },
+  "homepage": "https://github.com/CommentFlow-Team/CommentFlow#readme",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "comments",
+    "offline",
+    "autocomplete",
+    "inline completion",
+    "predictive text"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:java",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:c",
+    "onLanguage:cpp"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commentflow.enable",
+        "title": "Enable CommentFlow",
+        "category": "CommentFlow"
+      },
+      {
+        "command": "commentflow.disable",
+        "title": "Disable CommentFlow",
+        "category": "CommentFlow"
+      },
+      {
+        "command": "commentflow.alternatives",
+        "title": "Show Alternative Predictions",
+        "category": "CommentFlow"
+      },
+      {
+        "command": "commentflow.settings",
+        "title": "Open Settings",
+        "category": "CommentFlow"
+      },
+      {
+        "command": "commentflow.help",
+        "title": "Show Help",
+        "category": "CommentFlow"
+      },
+      {
+        "command": "commentflow.clearVocabulary",
+        "title": "Clear Locally Learned Vocabulary",
+        "category": "CommentFlow"
+      }
+    ],
+    "configuration": {
+      "title": "CommentFlow",
+      "properties": {
+        "commentflow.enabled": {
+          "scope": "resource",
+          "type": "boolean",
+          "default": true,
+          "description": "Offer inline predictions in supported comments."
+        },
+        "commentflow.languages": {
+          "scope": "resource",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "python",
+              "java",
+              "javascript",
+              "typescript",
+              "c",
+              "cpp"
+            ]
+          },
+          "uniqueItems": true,
+          "default": [
+            "python",
+            "java",
+            "javascript",
+            "typescript",
+            "c",
+            "cpp"
+          ],
+          "description": "Language IDs in which to offer predictions."
+        },
+        "commentflow.completionMode": {
+          "scope": "resource",
+          "type": "string",
+          "enum": [
+            "word",
+            "phrase"
+          ],
+          "default": "word",
+          "description": "Insert one word or extend a next-word suggestion into a short phrase."
+        },
+        "commentflow.predictionMode": {
+          "scope": "resource",
+          "type": "string",
+          "enum": [
+            "context",
+            "frequency"
+          ],
+          "default": "context",
+          "description": "Use surrounding words to rank candidates, or rank by word frequency."
+        },
+        "commentflow.delayMs": {
+          "scope": "resource",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "default": 75,
+          "description": "Delay in milliseconds before automatic suggestions."
+        },
+        "commentflow.maxLength": {
+          "scope": "resource",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120,
+          "default": 48,
+          "description": "Maximum number of characters inserted per suggestion."
+        },
+        "commentflow.minPrefix": {
+          "scope": "resource",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 2,
+          "description": "Minimum typed characters for partial-word completion."
+        },
+        "commentflow.learnVocabulary": {
+          "scope": "application",
+          "type": "boolean",
+          "default": false,
+          "description": "Remember words accepted from CommentFlow locally for this workspace. Requires a trusted workspace."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "lint": "eslint src --max-warnings 0",
+    "test": "npm run compile && node --test tests/*.test.cjs",
+    "test:integration": "npm run compile && vscode-test",
+    "model": "node scripts/model.cjs",
+    "model:check": "node scripts/model.cjs --check",
+    "benchmark": "npm run compile && node scripts/benchmark.cjs",
+    "package": "vsce package --no-dependencies",
+    "package:inspect": "node scripts/inspect.cjs"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "1.146.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "4.1.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1",
+    "yauzl": "3.4.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

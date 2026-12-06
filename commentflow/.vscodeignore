@@ -1,0 +1,10 @@
+**/*
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!PRIVACY.md
+!media/icon.png
+!out/*.js
+!out/data/model.json

@@ -1,0 +1,10 @@
+node_modules/
+out/
+.vscode-test/
+*.vsix
+*.log
+.env
+.env.*
+.venv/
+__pycache__/
+.npm-cache/
