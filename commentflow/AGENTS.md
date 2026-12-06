@@ -1,0 +1,4 @@
+# Working on CommentFlow
+The Git root contains the license, repository overview and GitHub workflow. Run npm commands from the nested commentflow/ extension folder. Read PRODUCT_REQUIREMENTS.md, DEVELOPMENT_PLAN.md and ROADMAP.md before changing behavior.
+Keep the default path local, deterministic, dependency-free at runtime and restricted to supported comment contexts. Use stable VS Code APIs and native interactions. Never log document text. Bound work per request, state and persisted learning. Add regression coverage for scanner or ranking changes.
+Use feature branches and reviewed pull requests. Preserve existing history and never publish packages, push changes or handle credentials without the owner's approval. Record executed checks and unverified behavior separately. Build and inspect the VSIX before tagging a release.

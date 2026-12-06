@@ -1,0 +1,28 @@
+name: CommentFlow
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: commentflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.18.0'
+          cache: npm
+          cache-dependency-path: commentflow/package-lock.json
+      - run: npm ci
+      - run: npm run model:check
+      - run: npm run lint
+      - run: npm test
+      - run: xvfb-run -a npm run test:integration
+      - run: npm run package
+      - run: npm run package:inspect
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commentflow-vsix
+          path: commentflow/*.vsix
