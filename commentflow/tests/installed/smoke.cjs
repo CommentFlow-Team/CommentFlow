@@ -18,7 +18,7 @@ exports.run = async function () {
     const vscode = require('vscode');
     const ext = vscode.extensions.getExtension('commentflow-team.commentflow');
     assert.ok(ext);
-    assert.equal(ext.packageJSON.version, '0.1.0');
+    assert.equal(ext.packageJSON.version, require('../../package.json').version);
     assert.equal(path.relative(process.env.COMMENTFLOW_INSTALLED_DIR, path.dirname(ext.extensionPath)), '');
     const doc = await vscode.workspace.openTextDocument({ language: 'typescript', content: '// I am an IT prof' });
     const editor = await vscode.window.showTextDocument(doc);

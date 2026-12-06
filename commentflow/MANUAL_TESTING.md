@@ -2,7 +2,7 @@
 
 Use a clean VS Code desktop profile or temporarily disable other inline providers in the test workspace. Record the editor version, OS, language ID, setting changes and observed result. Use synthetic files. The following steps are for a person at the keyboard. TEST_REPORT.md lists the automated evidence.
 
-1. Install commentflow-0.1.0.vsix with **Extensions: Install from VSIX...**. Confirm CommentFlow 0.1.0 is enabled in the Extensions view and **Editor › Inline Suggest: Enabled** is on.
+1. Install commentflow-0.1.1.vsix with **Extensions: Install from VSIX...**. Confirm CommentFlow 0.1.1 is enabled in the Extensions view and **Editor › Inline Suggest: Enabled** is on.
 2. Open a blank TypeScript file. Type `// I am an IT prof` and stop at the end. After the default 75 ms delay, expect the lighter suffix `essional`. It should have no effect on saved text before acceptance.
 3. Press physical **Tab** once. The line should read `// I am an IT professional`. Undo once and check the inserted suffix disappears. Trigger an inline suggestion again and press **Esc** to dismiss it.
 4. Type `// This function will ` including a space. Use the inline toolbar arrows or the **Show Next Inline Suggestion** and **Show Previous Inline Suggestion** commands. Expect return, validate and calculate. Press Tab on a different candidate. Check that exactly one word and no duplicate space were inserted.
@@ -20,7 +20,7 @@ From the package folder, after packaging, run the following with VS Code's CLI o
 ```powershell
 $profileRoot = Join-Path (Get-Location) ('.vscode-test/install-' + [guid]::NewGuid().ToString('N'))
 $profileFlags = @('--user-data-dir', (Join-Path $profileRoot 'data'), '--extensions-dir', (Join-Path $profileRoot 'extensions'))
-code @profileFlags --install-extension (Resolve-Path ./commentflow-0.1.0.vsix).Path
+code @profileFlags --install-extension (Resolve-Path ./commentflow-0.1.1.vsix).Path
 code @profileFlags --list-extensions --show-versions
 $codeExe = Join-Path $env:LOCALAPPDATA 'Programs/Microsoft VS Code/Code.exe'
 node tests/installed/smoke.cjs $codeExe $profileRoot
