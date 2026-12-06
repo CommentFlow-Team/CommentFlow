@@ -2,7 +2,7 @@
   "name": "commentflow",
   "displayName": "CommentFlow",
   "publisher": "commentflow-team",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Write better comments, faster. Offline word and phrase predictions for programming comments.",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -186,5 +186,15 @@
   "overrides": {
     "diff": "^8.0.4",
     "serialize-javascript": "^7.0.6"
-  }
+  },
+  "author": {
+    "name": "Kunal Vijay Varal",
+    "url": "https://github.com/Kunal-06-V"
+  },
+  "contributors": [
+    {
+      "name": "Atharv Phadtare",
+      "url": "https://github.com/Athravp"
+    }
+  ]
 }

@@ -4,10 +4,12 @@
 
 Repetitive explanations such as input checks and return conditions interrupt the flow of writing code. CommentFlow uses a small, bundled English vocabulary and nearby declarations to offer short, editable suggestions. Its first release targets Python, Java, JavaScript, TypeScript, C and C++.
 
+[GitHub repository](https://github.com/CommentFlow-Team/CommentFlow) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=commentflow-team.commentflow) · [GitHub Releases](https://github.com/CommentFlow-Team/CommentFlow/releases) · [GitHub Issues](https://github.com/CommentFlow-Team/CommentFlow/issues)
+
 ## Install and try it
 
-1. Use VS Code desktop 1.146.0 or later in the 1.x series. Obtain `commentflow-0.1.0.vsix` from your build or a release supplied by the maintainers.
-2. Run **Extensions: Install from VSIX...** from the Command Palette and select the file. The CLI equivalent is `code --install-extension ./commentflow-0.1.0.vsix`.
+1. Use VS Code desktop 1.146.0 or later in the 1.x series. Install CommentFlow with `code --install-extension commentflow-team.commentflow` or the **Install** button on the Marketplace.
+2. For an offline install, obtain the VSIX from GitHub Releases or a local build. Run **Extensions: Install from VSIX...** from the Command Palette and select the file. The CLI equivalent is `code --install-extension ./commentflow-0.1.1.vsix`.
 3. Open a TypeScript file and type `// I am an IT prof`. Pause at the end of the line. The first suggestion completes the word with `essional`. Press **Tab** to accept or **Esc** to dismiss.
 4. Type `// This function will ` including the final space. Cycle through `return`, `validate` and `calculate` with VS Code's inline suggestion actions. **CommentFlow: Show Alternative Predictions** displays up to three choices in a searchable picker.
 5. For longer suggestions, change **Completion Mode** to **phrase** and type `// Return the `. To uninstall, run `code --uninstall-extension commentflow-team.commentflow` or use the Extensions view.
@@ -66,13 +68,20 @@ On Windows x64 with Node 24.18.0, mixed engine requests took **0.0362 ms at p95*
 - The small English corpus favors common engineering prose. A word already present in the vocabulary is treated as complete. Unknown prefixes can yield no match. Suggestions do not establish that a comment accurately describes the code.
 - The scanner uses lexical rules. Complex Python formatted strings, ambiguous JavaScript regex or division positions (including a slash starting a continuation line), C line splices and Java Unicode escapes can suppress later suggestions in the same document. JSX/TSX language IDs and embedded languages are outside this release.
 - Work per invocation is capped. A distant cursor can need additional requests. When a request exhausts its character budget, the next request can resume at the first unread line. A line longer than 16,384 UTF-16 units can prevent scanning past it.
-- The v0.1.0 package contains the offline engine. Optional local LLM inference, rewriting, grammar and multilingual features are on the roadmap.
+- The extension package contains the offline engine. Optional local LLM inference, rewriting, grammar and multilingual features are on the roadmap.
 
 ## Development
 
 From the Git root, run `cd commentflow`, `npm ci`, `npm run model:check`, `npm run lint` and `npm test`. Run `npm run test:integration` for desktop tests, then `npm run package` and `npm run package:inspect` to build and verify the VSIX. The F5 debug configuration works when the package folder is open in VS Code.
 
 Use a short-lived feature branch and a reviewed pull request. The release checklist covers GitHub uploads, publisher registration, Marketplace releases and future updates. [Contributing](https://github.com/CommentFlow-Team/CommentFlow/blob/main/commentflow/CONTRIBUTING.md) · [Architecture](https://github.com/CommentFlow-Team/CommentFlow/blob/main/commentflow/ARCHITECTURE.md) · [Release checklist](https://github.com/CommentFlow-Team/CommentFlow/blob/main/commentflow/RELEASE_CHECKLIST.md) · [Roadmap](https://github.com/CommentFlow-Team/CommentFlow/blob/main/commentflow/ROADMAP.md)
+
+## Developers
+
+| Developer | GitHub | Role |
+|---|---|---|
+| Kunal Vijay Varal | [@Kunal-06-V](https://github.com/Kunal-06-V) | Project Creator and Developer |
+| Atharv Phadtare | [@Athravp](https://github.com/Athravp) | Project Team Member |
 
 ## License
 
